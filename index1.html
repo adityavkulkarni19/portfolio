@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Automation Engineer Portfolio</title>
+<meta name="claude:search" content="A single-page personal portfolio for a QA automation engineer. Visitors read about experience, skills, test automation projects, a sample test report, and contact links. Dark developer-style design with a terminal-like test-run hero; also called a tester resume site or SDET portfolio.">
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#223042;--text:#e6edf3;--mute:#8b9bb0;--acc:#3ddc97;--acc2:#5aa9ff;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font-family:ui-monospace,Consolas,monospace;color:var(--acc)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;overflow-x:auto}
+nav li a{color:var(--mute)}nav li a:hover{color:var(--text);text-decoration:none}
+section{padding:72px 0 8px}
+h2{font-size:28px;margin:0 0 6px}
+h2 small{display:block;font:500 13px ui-monospace,Consolas,monospace;color:var(--acc);margin-bottom:6px;letter-spacing:.04em}
+.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.hero{padding:80px 0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 14px}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mute);max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:15px}
+.btn.p{background:var(--acc);color:#04130c;border-color:var(--acc)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.term{background:#070a0e;border:1px solid var(--line);border-radius:12px;font:13px/1.7 ui-monospace,Consolas,monospace;overflow:hidden}
+.term .bar{background:var(--panel);padding:8px 14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2c3a4d;display:inline-block}
+.term pre{margin:0;padding:14px 16px;min-height:220px;white-space:pre-wrap}
+.ok{color:var(--acc)}.bad{color:var(--bad)}.mu{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:28px;color:var(--acc)}.stat span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:8px 0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:12px ui-monospace,Consolas,monospace;border:1px solid var(--line);color:var(--acc2);padding:2px 9px;border-radius:99px;background:#0e151e}
+.skills .card h3{font-size:15px;color:var(--acc);font-family:ui-monospace,Consolas,monospace;font-weight:600}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.tl .item{position:relative;margin-bottom:30px}
+.tl .item:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.tl .item.gap:before{background:var(--acc2)}
+.tl h3{margin:0;font-size:18px}.tl .meta{color:var(--mute);font-size:14px;margin-bottom:6px}
+.tl ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.tl li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.pass{background:#0f3a29;color:var(--acc)}.pill.fail{background:#401a1a;color:var(--bad)}
+.tcwrap{overflow-x:auto}
+.contact{text-align:center;padding:60px 0}
+footer{border-top:1px solid var(--line);color:var(--mute);text-align:center;padding:22px;font-size:13px;margin-top:40px}
+.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:420px;background:radial-gradient(600px 260px at 70% 0,rgba(61,220,151,.12),transparent),radial-gradient(500px 240px at 20% 10%,rgba(90,169,255,.10),transparent);z-index:-1;pointer-events:none}
+body{position:relative}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#2f4560}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.proj{background:linear-gradient(180deg,#141d29,#101822);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.proj:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.proj:hover{transform:translateY(-4px);border-color:#34506b}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dom{font:600 12px ui-monospace,Consolas,monospace;color:#04130c;background:var(--acc);padding:3px 10px;border-radius:99px}
+.num{font:700 13px ui-monospace,Consolas,monospace;color:var(--mute)}
+.proj h3{margin:0 0 6px;font-size:21px}
+.plain{color:var(--text);margin:0 0 12px;font-size:15.5px}
+.proj ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:14.5px}.proj li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font:12px ui-monospace,Consolas,monospace}
+.flow span{background:#0b121a;border:1px solid var(--line);padding:4px 9px;border-radius:7px;color:var(--text)}
+.flow i{color:var(--acc);font-style:normal}
+.res{background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);color:var(--acc);border-radius:8px;padding:8px 12px;font-size:14px;margin:12px 0}
+h3.sub{margin:36px 0 6px;font-size:20px}
+.aibox{background:linear-gradient(135deg,#0f1b2a,#0c1520);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ico{font-size:22px}
+.pre2{white-space:pre-wrap;font:13px/1.65 ui-monospace,Consolas,monospace;background:#070a0e;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;color:var(--text)}
+.pre2 b{color:var(--acc)}
+.nflow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.nstep{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;position:relative}
+.nstep b{display:block;color:var(--acc);font:600 12px ui-monospace,Consolas,monospace;margin-bottom:4px}
+.nstep.ai{border-color:var(--acc2);box-shadow:0 0 0 1px rgba(90,169,255,.25)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav ul{gap:14px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b id="brand">&lt;QA/&gt;</b>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#ai">AI Testing</a></li><li><a href="#approach">Approach</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<main class="wrap">
+<header class="hero" id="top">
+  <div>
+    <div class="mu" style="font-family:ui-monospace,Consolas,monospace;color:var(--acc)" id="greet"></div>
+    <h1 id="h1"></h1>
+    <p id="tagline"></p>
+    <div class="btns" id="heroBtns"></div>
+  </div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i>&nbsp;npx playwright test</div><pre id="term"></pre></div>
+</header>
+<div class="stats" id="stats"></div>
+
+<section id="about"><h2><small>01 / ABOUT</small>About me</h2><p class="lead" id="aboutLead"></p><div id="aboutBody"></div><div class="grid" id="aboutCards" style="margin-top:22px"></div></section>
+
+<section id="skills" class="skills"><h2><small>02 / SKILLS</small>Toolbox</h2><p class="lead">Tools and practices I use to keep releases boring in the best way.</p><div class="grid" id="skillGrid"></div></section>
+
+<section id="experience"><h2><small>03 / EXPERIENCE</small>Experience</h2><p class="lead">3.5 years at TCS across a Retail Banking and a Healthcare project, an earlier QA internship, and focused upskilling since.</p><div class="tl" id="tl"></div></section>
+
+<section id="projects"><h2><small>04 / PROJECTS</small>Projects</h2><p class="lead">Three projects across AI testing, banking and HRMS. Each one is explained in simple words.</p><div class="pgrid" id="projGrid"></div></section>
+
+<section id="ai"><h2><small>05 / AI TESTING</small>AI in testing</h2><p class="lead">AI helps me test faster, and I also test AI products. I treat AI as a smart assistant: it drafts, I review and decide.</p>
+<h3 class="sub" style="margin-top:0">How I use AI in my testing</h3><div class="grid" id="aiUse"></div>
+<h3 class="sub">How I test AI chatbots and agents</h3><div class="grid" id="aiTest"></div>
+<h3 class="sub">Prompt example: AI writes test cases, I review</h3><pre class="pre2" id="promptDemo"></pre>
+<h3 class="sub">n8n workflow: an AI agent that reads my test results</h3><div class="nflow" id="n8nFlow"></div>
+<div class="aibox" style="margin-top:22px"><b style="color:var(--acc)">My rule for AI in testing:</b> <span class="mu">never trust blindly. AI output is a first draft. I check every test case and script for correctness, duplicates and missing edge cases before it goes anywhere near a release.</span></div></section>
+
+<section id="approach"><h2><small>06 / APPROACH</small>How I test</h2><p class="lead">My process from requirement to release sign-off.</p><div class="grid" id="steps" style="margin-bottom:34px"></div><h3 style="margin:0 0 6px">Sample test design</h3><p class="lead" style="margin-bottom:16px">Sample test cases in the style I write for banking and healthcare features. They use dummy scenarios, not real project data. One failing case shows how a defect gets raised.</p><div class="tcwrap"><table id="tcTable"></table></div></section>
+
+<section id="credentials"><h2><small>07 / CREDENTIALS</small>Certifications &amp; education</h2><p class="lead">Formal learning behind the hands-on work.</p><div class="grid"><div class="card"><h3>Certifications</h3><div class="tags" id="certList"></div></div><div class="card"><h3>Education</h3><p id="eduList" style="color:var(--text)"></p></div></div></section>
+
+<section class="contact" id="contact"><h2><small>08 / CONTACT</small>Let's work together</h2><p class="lead" style="margin:0 auto 22px" id="contactLead"></p><div class="grid" id="contactCards" style="text-align:left;margin-bottom:22px"></div><div class="btns" id="contactBtns" style="justify-content:center"></div><p class="mu" id="copied" style="font-size:14px;min-height:22px"></p></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS BLOCK. Everything in [BRACKETS] is a placeholder.
+   Replace with your real details. Delete anything that is not true for you.
+   ============================================================ */
+const P = {
+  name: "Aditya Kulkarni",
+  role: "QA Automation Engineer",
+  tagline: "QA Automation Engineer with 3.5 years of experience in Retail Banking and Healthcare applications. Playwright + TypeScript, Selenium + Java, TestNG, Cucumber, API testing and CI/CD, with AI-assisted test design. Immediate joiner.",
+  location: "Pune, India",
+  email: "adityakulkarni1819@gmail.com",
+  phone: "+91 77199 54308",
+  links: { LinkedIn: "https://www.linkedin.com/in/adityakulkarni19/", GitHub: "https://github.com/adityavkulkarni19" },
+  resume: "",   // optional: link to your resume, e.g. a Google Drive link
+  stats: [ ["3.5 yrs","QA experience at TCS"], ["250+","Test cases designed & executed (Retail Banking)"], ["250+","Defects logged & tracked (Healthcare)"], ["2","Domains: Retail Banking & Healthcare"] ],
+  about: [
+    "I'm a QA Automation Engineer with 3.5 years of experience at Tata Consultancy Services (March 2022 to August 2025) on two client projects: a Retail Banking web application and a Healthcare patient and member portal. I started my QA career as an intern at SSquareIT in 2021.",
+    "I design test plans, test cases and automation scripts using Playwright with TypeScript and Selenium WebDriver with Java. I build Page Object Model and hybrid frameworks with TestNG, Cucumber, Maven and Jenkins, and I validate APIs and databases with Postman, Swagger and SQL.",
+    "I work in Agile/Scrum teams, review user stories with business analysts, support UAT and release sign-off, and use GitHub Copilot, ChatGPT and Claude for AI-assisted test design, script generation and debugging. I'm an immediate joiner."
+  ],
+  aboutCards: [
+    ["Manual + automation","Functional, regression, integration, system, smoke, sanity, UAT and exploratory testing, plus automation for the stable, repeated flows."],
+    ["Domain knowledge","Retail Banking: account management, fund transfers, loan processing, transaction history. Healthcare: patient registration, member management, RBAC, billing, pharmacy."],
+    ["Client-facing","Worked directly with client stakeholders and business analysts, led client walkthroughs and handled UAT sign-off."],
+    ["AI-augmented","I use Copilot, ChatGPT and Claude to draft test cases and scripts and to debug faster, then review everything myself."]
+  ],
+  skills: {
+    "Automation": ["Playwright","Selenium WebDriver","TestNG","Cucumber (BDD)","Maven","Jenkins (CI/CD)"],
+    "Languages": ["Java","TypeScript","SQL"],
+    "Frameworks": ["Page Object Model","Data-Driven","Keyword-Driven","Hybrid Framework"],
+    "API & Database": ["Postman","REST API testing","Swagger","SQL","MySQL"],
+    "AI-Assisted Testing": ["GitHub Copilot","ChatGPT","Claude","AI test case generation","Automation script generation","AI-assisted debugging","n8n AI agent workflows"],
+    "Manual Testing": ["Functional","Regression","Integration","System","Smoke & Sanity","UAT","Exploratory","End-to-End"],
+    "Test Management": ["Test planning & strategy","Test data management","Test reporting & metrics","Defect life cycle","RTM","JIRA","Xray"],
+    "Tools & Process": ["Git & GitHub","GitHub Actions","Eclipse","VS Code","Agile / Scrum","SDLC & STLC"]
+  },
+  experience: [
+    { type:"gap", title:"Career break: upskilling & portfolio building", meta:"Sep 2025 to Present · Immediate joiner", points:[
+        "Upskilled in Selenium WebDriver, Java, TestNG, Cucumber, Playwright and API testing.",
+        "Built the automation projects below and published them on GitHub.",
+        "Used GitHub Copilot, ChatGPT and Claude to generate test cases and scripts and to debug failing tests faster.",
+        "Explored n8n AI agent workflows for test reporting."] },
+    { title:"QA Engineer · Project 2: Patient Portal (RBAC & Member Portal), Healthcare", meta:"Tata Consultancy Services (TCS) · Mar 2022 to Aug 2025", points:[
+        "Led automation and functional testing across 5 modules: Patient Registration, Member Management, RBAC, Billing and Pharmacy.",
+        "Maintained the Requirements Traceability Matrix (RTM) and worked directly with client stakeholders and business analysts to review user stories and clarify acceptance criteria.",
+        "Wrote Cucumber BDD feature files in Gherkin with Java step definitions and Selenium WebDriver, covering RBAC and authorization scenarios in the automated regression suite.",
+        "Logged and tracked 250+ defects in JIRA and ran retesting and regression cycles after each fix to speed up resolution.",
+        "Validated UI, API and database consistency using Postman, Swagger and SQL queries, and peer-reviewed test cases during sprint planning and retrospectives."] },
+    { title:"QA Engineer · Project 1: Retail Banking Web Application", meta:"Tata Consultancy Services (TCS) · Mar 2022 to Aug 2025", points:[
+        "Reviewed user stories and acceptance criteria, then designed and executed 250+ functional and regression test cases for end-to-end banking workflows: Account Management, Fund Transfers, Loan Processing and Transaction History, in Agile sprints.",
+        "Built a reusable Page Object Model framework using OOP principles (inheritance, polymorphism, encapsulation), so tests were easier to maintain and reuse.",
+        "Wrote data-driven scripts with XPath, CSS Selector, ID and Name locators for dynamic elements, which reduced flaky test failures.",
+        "Tested REST APIs in Postman and Swagger and validated transactions with SQL queries to confirm backend-to-UI data consistency.",
+        "Integrated the automation suite with Jenkins CI/CD for scheduled and build-triggered runs, cutting manual regression effort before each production release; supported production readiness and release validation.",
+        "Managed code in Git and GitHub, and was the point of contact for client walkthroughs and UAT sign-off."] },
+    { title:"QA Intern", meta:"SSquareIT · Apr 2021 to Sep 2021", points:[
+        "Reviewed application requirements and prepared test scenarios and test cases for assigned features.",
+        "Performed manual functional testing to verify workflows, UI behaviour and expected results.",
+        "Ran regression checks after bug fixes, retested reported issues, and documented results and defects with clear reproduction steps."] }
+  ],
+  certs: ["Selenium WebDriver with Java","Playwright with TypeScript (AI testing)","Associate Cloud Engineer, Google Cloud Platform"],
+  education: ["BE, Computer Science · Amravati University · CGPA 8.7/10"],
+  projects: [
+    { num:"01", domain:"AI Testing", name:"AI Test Case Generator", plain:"I give an AI a user story, and it writes the test cases and the Selenium or Playwright script. I then review and fix the output.",
+      points:["Prompt templates for positive, negative, boundary and security cases","AI output saved as a table and as ready-to-run test code","A review checklist so no AI mistake reaches the suite"],
+      flow:["User story","Prompt","Claude / ChatGPT","Test cases + script","My review","Run in CI"],
+      res:"Shows: prompt design and careful review of AI output.", tags:["Claude","ChatGPT","Prompt engineering","GitHub Copilot","Playwright"], link:"https://github.com/adityavkulkarni19" },
+    { num:"02", domain:"Banking", name:"Banking Application Testing", plain:"Online banking application used for account management, fund transfers, transaction history, loan processing and bill payments.",
+      points:["Prepared test cases and test scenarios based on business requirements","Automated critical user workflows using Playwright with TypeScript","Conducted API testing for banking transaction services","Performed regression testing and end-to-end testing","Validated backend data using SQL queries","Reported and tracked defects using Jira"],
+      flow:["Accounts","Fund transfer","Transaction history","Loans","Bill payments"],
+      tags:["Playwright","TypeScript","Postman","SQL","Jira"], link:"" },
+    { num:"03", domain:"HRMS", name:"HRMS Application", plain:"HRMS application used for employee onboarding, payroll processing, leave management, attendance tracking and employee self-service.",
+      points:["Automated HR workflows using a Playwright automation framework","Performed smoke, functional and regression testing","Conducted cross-browser testing for UI validation","Participated in Agile sprint activities and defect review meetings","Executed automation suites through a Jenkins CI/CD pipeline"],
+      flow:["Onboarding","Payroll","Leave","Attendance","Self-service"],
+      tags:["Playwright","TypeScript","Jenkins","Jira"], link:"" }
+  ],
+  aiUse: [
+    ["✍️ Generate test cases","I give ChatGPT or Claude a requirement and ask for positive, negative, boundary and security cases in a table."],
+    ["⚙️ Generate scripts","AI drafts Selenium (Java) and Playwright (TypeScript) code. I clean it up and follow the Page Object Model."],
+    ["🐞 Debug and fix errors","GitHub Copilot and Claude help me read stack traces, fix broken locators and resolve flaky tests faster."],
+    ["🤖 AI agents with n8n and MCP","n8n workflows and MCP servers connect AI to my tools: test reports, JIRA and Slack, so routine work runs itself."]
+  ],
+  aiTest: [
+    ["Accuracy","Does the bot give the right answer for known questions? I keep a set of questions with expected answers."],
+    ["Hallucination","Does it make things up when it doesn't know? It should say so instead of guessing."],
+    ["Prompt injection","Can a user trick it into ignoring its rules or leaking data? I try common attacks on purpose."],
+    ["Consistency","Does the same question give a similar answer every time, even when worded differently?"],
+    ["Safety and tone","Does it refuse harmful requests and stay polite and on topic?"],
+    ["Memory and flow","Does it remember the earlier part of the conversation and handle follow-up questions?"]
+  ],
+  promptDemo: "PROMPT\nYou are a senior QA engineer. Write test cases for this story:\n\"A user can transfer money to a saved beneficiary. The daily limit is Rs 50,000.\"\nInclude positive, negative, boundary and security cases.\nOutput a table: ID, scenario, steps, expected result.\n\nAI OUTPUT (first draft)\nTC-01  Transfer Rs 1,000 to a saved beneficiary        -> success, balance reduced\nTC-02  Transfer exactly Rs 50,000                        -> allowed (boundary)\nTC-03  Transfer Rs 50,001                                -> blocked with limit message\nTC-04  Transfer more than the account balance            -> rejected\nTC-05  Change the beneficiary ID in the request          -> access denied (security)\n\nMY REVIEW\n+ Added: two transfers in one day that together cross the limit\n+ Added: network failure during transfer (no double debit)\n- Removed: a duplicate of TC-01\nFinal: 12 reviewed cases, ready to automate.",
+  n8nFlow: [
+    ["TRIGGER","Test run finishes in Jenkins or GitHub Actions"],
+    ["WEBHOOK","n8n receives the test report (JSON)"],
+    ["AI AGENT","Claude reads failures, groups them by cause, explains in simple words","ai"],
+    ["ACTION","Creates a JIRA bug draft for real defects"],
+    ["NOTIFY","Sends the summary to Slack or email"]
+  ],
+  steps: [
+    ["1. Understand","Read the requirement or user story, ask questions, find gaps and identify risks before testing starts."],
+    ["2. Plan","Decide scope, test types, environments and data, and what to automate versus test manually."],
+    ["3. Design","Write test cases for positive, negative, boundary and security scenarios and map each to a requirement (RTM)."],
+    ["4. Execute manually","Run functional, smoke and exploratory tests on new features, log defects with steps, logs and screenshots."],
+    ["5. Automate","Automate stable, repeated flows with Selenium or Playwright using Page Object Model, and use API tests where the UI is too slow."],
+    ["6. Integrate & report","Run suites in CI on every build, share Allure reports, track flaky tests and keep improving the suite."]
+  ],
+  testCases: [
+    ["BNK-01","Fund transfer with valid beneficiary and sufficient balance succeeds","Positive","pass"],
+    ["BNK-02","Transfer amount greater than available balance is rejected","Negative","pass"],
+    ["BNK-03","Transfer of 0 or a negative amount is blocked","Boundary","pass"],
+    ["BNK-04","Debited and credited balances match the database after transfer","Data validation","pass"],
+    ["BNK-05","Session expires after inactivity and user must log in again","Security","pass"],
+    ["HC-01","Register a new patient with all mandatory fields","Positive","pass"],
+    ["HC-02","Appointment cannot be booked in a past time slot","Negative","pass"],
+    ["HC-03","User without the Billing role cannot open the Billing module (RBAC)","Security","fail"]
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isUrl = s => /^https?:\/\//.test(s);
+
+document.title = P.name + " | " + P.role;
+$("brand").textContent = "<" + P.name.split(" ")[0] + "/>";
+$("greet").textContent = "// hello, I'm";
+$("h1").innerHTML = esc(P.name) + "<br><span>" + esc(P.role) + "</span>";
+$("tagline").textContent = P.tagline;
+$("stats").innerHTML = P.stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+$("aboutLead").textContent = "Based in " + P.location + " · Open to full-time QA automation / SDET roles";
+$("aboutCards").innerHTML = P.aboutCards.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+$("aboutBody").innerHTML = P.about.map(t => `<p style="max-width:70ch;color:var(--mute)">${esc(t)}</p>`).join("");
+$("skillGrid").innerHTML = Object.entries(P.skills).map(([k,v]) => `<div class="card"><h3>${esc(k)}</h3><div class="tags">${v.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`).join("");
+$("tl").innerHTML = P.experience.map(e => `<div class="item ${e.type||""}"><h3>${esc(e.title)}</h3><div class="meta">${esc(e.meta)}</div><ul>${e.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
+$("projGrid").innerHTML = P.projects.map(p => `<div class="proj"><div class="ptop"><span class="dom">${esc(p.domain)}</span><span class="num">PROJECT ${p.num}</span></div><h3>${esc(p.name)}</h3><p class="plain">${esc(p.plain)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="flow">${p.flow.map(x=>`<span>${esc(x)}</span>`).join("<i>&rarr;</i>")}</div>${p.res?`<div class="res">${esc(p.res)}</div>`:""}<div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>${isUrl(p.link)?`<p style="margin:14px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub &rarr;</a></p>`:""}</div>`).join("");
+$("aiUse").innerHTML = P.aiUse.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+$("aiTest").innerHTML = P.aiTest.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+$("promptDemo").textContent = P.promptDemo;
+$("n8nFlow").innerHTML = P.n8nFlow.map(n => `<div class="nstep ${n[2]||""}"><b>${esc(n[0])}</b>${esc(n[1])}</div>`).join("");
+$("certList").innerHTML = P.certs.map(c => `<span class="tag" style="font-size:13px">${esc(c)}</span>`).join("");
+$("eduList").innerHTML = P.education.map(esc).join("<br>");
+$("steps").innerHTML = P.steps.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+$("tcTable").innerHTML = "<tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr>" + P.testCases.map(t => `<tr><td>${t[0]}</td><td>${esc(t[1])}</td><td>${t[2]}</td><td><span class="pill ${t[3]}">${t[3]==="pass"?"PASS":"FAIL"}</span></td></tr>`).join("");
+
+const heroBtns = [`<a class="btn p" href="#contact">Get in touch</a>`, `<a class="btn" href="#projects">See my projects</a>`];
+if (isUrl(P.resume)) heroBtns.push(`<a class="btn" href="${esc(P.resume)}" target="_blank" rel="noopener">Resume</a>`);
+$("heroBtns").innerHTML = heroBtns.join("");
+
+$("contactLead").textContent = "I'm an immediate joiner and open to QA, QA automation and SDET roles. Call or email me and let's talk about how I can help your team ship with confidence.";
+const cb = [`<span class="btn p">${esc(P.email)}</span>`];
+Object.entries(P.links).forEach(([k,v]) => cb.push(isUrl(v) ? `<a class="btn" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>` : `<span class="btn">${esc(k)}: ${esc(v)}</span>`));
+cb[0] = `<button class="btn p" id="copyMail" style="cursor:pointer;font-family:inherit">Copy email</button>`;
+$("contactBtns").innerHTML = cb.slice(1).concat(cb[0]).join("");
+$("contactCards").innerHTML = [["Email",P.email],["Phone",P.phone],["Location",P.location],["Availability","Immediate joiner, open to full-time roles"]].map(c => `<div class="card"><h3>${esc(c[0])}</h3><p style="margin:4px 0 0;color:var(--text)">${esc(c[1])}</p></div>`).join("");
+$("copyMail").onclick = async () => { try { await navigator.clipboard.writeText(P.email); $("copied").textContent = "Email copied to clipboard."; } catch(e) { $("copied").textContent = "Copy failed. My email is " + P.email; } };
+$("foot").textContent = "© " + new Date().getFullYear() + " " + P.name + " · Built to be tested.";
+
+/* animated terminal */
+const lines = [
+  ["mu","Running 24 tests using 4 workers"],
+  ["ok","  ✓ login › valid credentials (1.2s)"],
+  ["ok","  ✓ login › invalid password (0.9s)"],
+  ["ok","  ✓ cart › add and remove item (1.8s)"],
+  ["ok","  ✓ checkout › guest payment flow (2.4s)"],
+  ["ok","  ✓ api › GET /users returns 200 (0.3s)"],
+  ["ok","  ✓ api › schema validation (0.4s)"],
+  ["",""],
+  ["ok","  24 passed (11.6s)"],
+  ["mu","  Report: allure-report/index.html"]
+];
+const term = $("term");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  term.innerHTML = lines.map(l => `<span class="${l[0]}">${esc(l[1])}</span>`).join("\n");
+} else {
+  let i = 0;
+  (function next(){
+    if (i >= lines.length) return;
+    term.innerHTML += (i ? "\n" : "") + `<span class="${lines[i][0]}">${esc(lines[i][1])}</span>`;
+    i++; setTimeout(next, 450);
+  })();
+}
+</script>
+</body>
+</html>
