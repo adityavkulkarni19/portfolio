@@ -112,7 +112,7 @@ h3.sub{margin:36px 0 6px;font-size:20px}
 
 <section id="experience"><h2><small>03 / EXPERIENCE</small>Experience</h2><p class="lead">3.5 years at TCS across a Retail Banking and a Healthcare project, an earlier QA internship, and focused upskilling since.</p><div class="tl" id="tl"></div></section>
 
-<section id="projects"><h2><small>04 / PROJECTS</small>Projects</h2><p class="lead">Three hands-on projects in today's most common areas: AI testing, fintech and e-commerce. Each one is explained in simple words.</p><div class="pgrid" id="projGrid"></div></section>
+<section id="projects"><h2><small>04 / PROJECTS</small>Projects</h2><p class="lead">Three projects across AI testing, banking and HRMS. Each one is explained in simple words.</p><div class="pgrid" id="projGrid"></div></section>
 
 <section id="ai"><h2><small>05 / AI TESTING</small>AI in testing</h2><p class="lead">AI helps me test faster, and I also test AI products. I treat AI as a smart assistant: it drafts, I review and decide.</p>
 <h3 class="sub" style="margin-top:0">How I use AI in my testing</h3><div class="grid" id="aiUse"></div>
@@ -138,6 +138,7 @@ const P = {
   name: "Aditya Kulkarni",
   role: "QA Automation Engineer",
   tagline: "QA Automation Engineer with 3.5 years of experience in Retail Banking and Healthcare applications. Playwright + TypeScript, Selenium + Java, TestNG, Cucumber, API testing and CI/CD, with AI-assisted test design. Immediate joiner.",
+  location: "Pune, India",
   email: "adityakulkarni1819@gmail.com",
   phone: "+91 77199 54308",
   links: { LinkedIn: "https://www.linkedin.com/in/adityakulkarni19/", GitHub: "https://github.com/adityavkulkarni19" },
@@ -189,21 +190,20 @@ const P = {
         "Ran regression checks after bug fixes, retested reported issues, and documented results and defects with clear reproduction steps."] }
   ],
   certs: ["Selenium WebDriver with Java","Playwright with TypeScript (AI testing)","Associate Cloud Engineer, Google Cloud Platform"],
-  location: "Pune, India",
   education: ["BE, Computer Science · Amravati University · CGPA 8.7/10"],
   projects: [
     { num:"01", domain:"AI Testing", name:"AI Test Case Generator", plain:"I give an AI a user story, and it writes the test cases and the Selenium or Playwright script. I then review and fix the output.",
       points:["Prompt templates for positive, negative, boundary and security cases","AI output saved as a table and as ready-to-run test code","A review checklist so no AI mistake reaches the suite"],
       flow:["User story","Prompt","Claude / ChatGPT","Test cases + script","My review","Run in CI"],
       res:"Shows: prompt design and careful review of AI output.", tags:["Claude","ChatGPT","Prompt engineering","GitHub Copilot","Playwright"], link:"https://github.com/adityavkulkarni19" },
-    { num:"02", domain:"Fintech / Banking", name:"Banking App Tests: Selenium + Java", plain:"Automated tests for a money-transfer web app: login, add beneficiary, transfer money and check balance. Clean, easy to read and easy to maintain.",
-      points:["Page Object Model so locators live in one place","TestNG with data-driven tests and parallel runs","Allure report and a Jenkins job that runs on every build"],
-      flow:["Login","Add beneficiary","Transfer","Verify balance","Allure report"],
-      res:"Shows: clean framework design and CI-ready runs.", tags:["Selenium","Java","TestNG","POM","Allure","Jenkins","Maven"], link:"https://github.com/adityavkulkarni19" },
-    { num:"03", domain:"E-commerce", name:"Online Shop Tests: Playwright + TypeScript", plain:"Modern, fast tests for a shopping site: search, add to cart, apply coupon and pay. Playwright waits for the page by itself, so tests stay stable.",
-      points:["UI and API tests in one project","Runs on Chrome, Firefox and Safari engines in parallel","Trace viewer, screenshots and video for every failure"],
-      flow:["Search","Add to cart","Coupon","Checkout","Trace report"],
-      res:"Shows: stable auto-waiting tests and strong debugging tools.", tags:["Playwright","TypeScript","API testing","GitHub Actions","Trace viewer"], link:"https://github.com/adityavkulkarni19" }
+    { num:"02", domain:"Banking", name:"Banking Application Testing", plain:"Online banking application used for account management, fund transfers, transaction history, loan processing and bill payments.",
+      points:["Prepared test cases and test scenarios based on business requirements","Automated critical user workflows using Playwright with TypeScript","Conducted API testing for banking transaction services","Performed regression testing and end-to-end testing","Validated backend data using SQL queries","Reported and tracked defects using Jira"],
+      flow:["Accounts","Fund transfer","Transaction history","Loans","Bill payments"],
+      tags:["Playwright","TypeScript","Postman","SQL","Jira"], link:"" },
+    { num:"03", domain:"HRMS", name:"HRMS Application", plain:"HRMS application used for employee onboarding, payroll processing, leave management, attendance tracking and employee self-service.",
+      points:["Automated HR workflows using a Playwright automation framework","Performed smoke, functional and regression testing","Conducted cross-browser testing for UI validation","Participated in Agile sprint activities and defect review meetings","Executed automation suites through a Jenkins CI/CD pipeline"],
+      flow:["Onboarding","Payroll","Leave","Attendance","Self-service"],
+      tags:["Playwright","TypeScript","Jenkins","Jira"], link:"" }
   ],
   aiUse: [
     ["✍️ Generate test cases","I give ChatGPT or Claude a requirement and ask for positive, negative, boundary and security cases in a table."],
@@ -263,7 +263,7 @@ $("aboutCards").innerHTML = P.aboutCards.map(c => `<div class="card"><h3>${esc(c
 $("aboutBody").innerHTML = P.about.map(t => `<p style="max-width:70ch;color:var(--mute)">${esc(t)}</p>`).join("");
 $("skillGrid").innerHTML = Object.entries(P.skills).map(([k,v]) => `<div class="card"><h3>${esc(k)}</h3><div class="tags">${v.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`).join("");
 $("tl").innerHTML = P.experience.map(e => `<div class="item ${e.type||""}"><h3>${esc(e.title)}</h3><div class="meta">${esc(e.meta)}</div><ul>${e.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
-$("projGrid").innerHTML = P.projects.map(p => `<div class="proj"><div class="ptop"><span class="dom">${esc(p.domain)}</span><span class="num">PROJECT ${p.num}</span></div><h3>${esc(p.name)}</h3><p class="plain">${esc(p.plain)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="flow">${p.flow.map(x=>`<span>${esc(x)}</span>`).join("<i>&rarr;</i>")}</div><div class="res">${esc(p.res)}</div><div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>${isUrl(p.link)?`<p style="margin:14px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub &rarr;</a></p>`:""}</div>`).join("");
+$("projGrid").innerHTML = P.projects.map(p => `<div class="proj"><div class="ptop"><span class="dom">${esc(p.domain)}</span><span class="num">PROJECT ${p.num}</span></div><h3>${esc(p.name)}</h3><p class="plain">${esc(p.plain)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="flow">${p.flow.map(x=>`<span>${esc(x)}</span>`).join("<i>&rarr;</i>")}</div>${p.res?`<div class="res">${esc(p.res)}</div>`:""}<div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>${isUrl(p.link)?`<p style="margin:14px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub &rarr;</a></p>`:""}</div>`).join("");
 $("aiUse").innerHTML = P.aiUse.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
 $("aiTest").innerHTML = P.aiTest.map(c => `<div class="card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
 $("promptDemo").textContent = P.promptDemo;
